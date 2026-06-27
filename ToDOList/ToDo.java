@@ -1,26 +1,24 @@
-package ToDOList;
-
 import java.util.ArrayList;
 
 class Task{
     private String desc;
-    private String status;
+    private boolean isCompleted; 
 
-    public Task(String desc, String status){
+    public Task(String desc, boolean isCompleted){
         this.desc = desc;
-        this.status = status.toUpperCase();
+        this.isCompleted = isCompleted;
     }
 
     public String getDesc(){
         return desc;
     }
 
-    public String getStatus(){
-        return status;
+    public boolean getisCompleted(){
+        return isCompleted;
     }
 
-    public void changeStatus(String status){
-        this.status = status;
+    public void markAsCompleted(){
+        this.isCompleted = !isCompleted;
     }
     
     public void changeDesc(String desc){
@@ -32,20 +30,34 @@ class Task{
 public class ToDo {
     private ArrayList<Task> toDo = new ArrayList<>();
 
-    public void addTask(String desc, String status){
-        toDo.add(new Task(desc, status));
+    public void addTask(String desc){
+        toDo.add(new Task(desc, false));
     }
 
     public void showTask(){
         for(int i=0; i<toDo.size(); i++){
             Task t = toDo.get(i);
-            System.out.println(t.getDesc() + t.getStatus());
+            System.out.println(i + (t.getisCompleted() ? " [ # ] " : " [ ] " )  +t.getDesc() );
         }
     }
 
-    public void changeTaskStatus(int id, String status){
+    public void removeTask(int id){
+        if(id >= 0 && id < toDo.size()){
+            toDo.remove(id);
+        }
+        else{
+            System.out.println("Failed: Invalid ID!");
+        }
         
     }
 
+    public void markAsCompleted(int id){
+        if(id >=0 && id < toDo.size()){
+toDo.get(id).markAsCompleted();
+    }else{
+        System.out.println("Failed: Invalid ID!");
+    }
+        }
+        
     
 }
